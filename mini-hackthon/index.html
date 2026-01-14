@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog App</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="navbar">
+    <h1>🔥 Blog App</h1>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="container">
+    <div class="blog-form">
+      <h2>Create Blog</h2>
+      <input type="text" placeholder="Title" id="blogTitle">
+      <textarea placeholder="Content" id="blogContent"></textarea>
+      <select id="blogCategory">
+        <option>Tech</option>
+        <option>Education</option>
+        <option>Travel</option>
+      </select>
+      <input type="file" id="blogImage">
+      <button id="createBlogBtn">Create Blog</button>
+    </div>
+
+    <div class="blog-grid" id="blogFeed">
+      <!-- Blogs appear here -->
+    </div>
+  </div>
+
+  <script type="module">
+    import { checkAuth, logout } from "./auth.js";
+    import { loadBlogs, createBlog } from "./blog.js";
+
+    checkAuth();
+    window.logout = logout;       // for HTML
+    window.createBlog = createBlog;
+
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("createBlogBtn").addEventListener("click", createBlog);
+
+    loadBlogs();
+  </script>
+</body>
+</html>
